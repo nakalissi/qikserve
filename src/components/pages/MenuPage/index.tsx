@@ -7,11 +7,11 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CircularProgress from "@mui/material/CircularProgress";
 import SearchField from "../../atoms/SearchField";
-import Cart from "../../molecules/Cart";
 import CustomizedDialog from "../../molecules/CustomizedDialog";
 import MenuContent from "../../molecules/MenuContent";
 import { fetchMenuDetails } from "../../../services/api";
 import { ItemProps, MenuProps } from "../../../interfaces/types.interface";
+import CartWrapper from "../../molecules/CartWrapper";
 
 const MenuPage = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -80,8 +80,8 @@ const MenuPage = () => {
               </CardContent>
             </Card>
           </Grid>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Cart />
+          <Grid size={{ xs: 12, md: 4 }} pb={2}>
+            <CartWrapper />
           </Grid>
         </Grid>
       </Container>
