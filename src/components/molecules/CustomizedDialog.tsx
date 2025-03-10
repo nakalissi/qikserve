@@ -9,7 +9,7 @@ import Card from "@mui/material/Card";
 import CardMedia from "@mui/material/CardMedia";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
-import { AddCircle, Cancel, RemoveCircle } from "@mui/icons-material";
+import { AddCircle, RemoveCircle } from "@mui/icons-material";
 import { ItemProps, ModifiersProps } from "../../interfaces/types.interface";
 import { addItem } from "../../redux/cart";
 import { useDispatch } from "react-redux";
@@ -23,6 +23,7 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
+import CloseButton from "../atoms/CloseButton";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -109,20 +110,7 @@ const CustomizedDialog: React.FC<{
                 title={content.name}
               />
             )}
-            <IconButton
-              aria-label="close"
-              onClick={handleClose}
-              sx={() => ({
-                position: "absolute",
-                right: 8,
-                top: 8,
-                color: content?.images?.length
-                  ? "background.paper"
-                  : "background.default",
-              })}
-            >
-              <Cancel />
-            </IconButton>
+            <CloseButton handleClose={handleClose} />
             <CardContent>
               <Typography fontWeight="bold" fontSize={20}>
                 {content.name}
