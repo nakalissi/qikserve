@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Theme, ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { useDispatch } from "react-redux";
@@ -12,22 +12,26 @@ import { setup } from "./redux/settings";
 const App: React.FC = () => {
   const dispatch = useDispatch();
   const [theme, setTheme] = useState<Theme>({} as Theme);
+  const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const loadTheme = async () => {
-      fetchRestaurantDetails("9")
-        .then((response) => {
-          const dynamicTheme = createDynamicTheme(response);
-          setTheme(dynamicTheme);
-          dispatch(setup(response));
-          document.title = response.name;
-        })
-        .catch(console.error);
-    };
-    loadTheme();
+  const loadTheme = useCallback(() => {
+    const tenantId = process.env.REACT_APP_TENANT_ID || "";
+    fetchRestaurantDetails(tenantId)
+      .then((response) => {
+        const dynamicTheme = createDynamicTheme(response);
+        setTheme(dynamicTheme);
+        dispatch(setup(response));
+        document.title = response.name;
+        setIsLoading(false);
+      })
+      .catch(console.error);
   }, [dispatch]);
 
-  if (!theme) {
+  useEffect(() => {
+    loadTheme();
+  }, [loadTheme]);
+
+  if (isLoading) {
     return (
       <Box
         display="flex"
