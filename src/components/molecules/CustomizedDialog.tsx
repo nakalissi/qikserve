@@ -20,6 +20,8 @@ import {
   FormControlLabel,
   Radio,
   Box,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -37,6 +39,8 @@ const CustomizedDialog: React.FC<{
   handleClose: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }> = ({ isOpen, content, handleClose }) => {
   const dispatch = useDispatch();
+  const theme = useTheme();
+  const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [value, setValue] = useState(
     content?.modifiers?.[0]?.items?.[0]?.id || ""
   );
@@ -83,6 +87,7 @@ const CustomizedDialog: React.FC<{
   return (
     <>
       <BootstrapDialog
+        fullScreen={fullScreen}
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
         open={isOpen}
@@ -90,10 +95,16 @@ const CustomizedDialog: React.FC<{
         {!content ? (
           <CircularProgress />
         ) : (
-          <Card sx={{ width: "480px", maxWidth: "100%", boxShadow: "none" }}>
+          <Card
+            sx={{
+              width: "480px",
+              maxWidth: "100%",
+              boxShadow: "none",
+            }}
+          >
             {content.images && content.images.length && (
               <CardMedia
-                sx={{ height: 140 }}
+                sx={{ minHeight: 140 }}
                 image={content.images[0].image}
                 title={content.name}
               />
@@ -105,7 +116,9 @@ const CustomizedDialog: React.FC<{
                 position: "absolute",
                 right: 8,
                 top: 8,
-                color: "background.paper",
+                color: content?.images?.length
+                  ? "background.paper"
+                  : "background.default",
               })}
             >
               <Cancel />
