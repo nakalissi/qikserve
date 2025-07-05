@@ -12,7 +12,7 @@ To run the application and configure the necessary proxies to avoid CORS errors,
 1. Clone the repository:
 
    ```sh
-   git clone https://github.com/yourusername/qikserve.git
+   git clone https://github.com/nakalissi/qikserve.git
    cd qikserve
    ```
 
@@ -38,7 +38,7 @@ To avoid CORS errors, you need to configure a proxy in the `package.json` file:
 1. Open `package.json` and add the following proxy configuration:
 
    ```json
-   "proxy": "http://your-api-server.com"
+   "proxy": "https://cdn-dev.preoday.com"
    ```
 
 2. Save the file and restart the development server:
